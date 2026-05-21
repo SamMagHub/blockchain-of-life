@@ -21,12 +21,12 @@ export default function SetupPage() {
   // Template form state
   const [templateName, setTemplateName] = useState('');
   const [templateDesc, setTemplateDesc] = useState('');
-  const [goals, setGoals] = useState<Array<{ id: string; name: string; weight: number }>>([
+  const [goals, setGoals] = useState<Array<{ id: string; name: string; weight: number; order?: number }>>([
     { id: '1', name: 'Eat Healthy', weight: 33 },
     { id: '2', name: 'Workout', weight: 33 },
     { id: '3', name: 'Get 7h Sleep', weight: 34 }
   ]);
-  const [deterrents, setDeterrents] = useState<Array<{ id: string; name: string; weight: number }>>([
+  const [deterrents, setDeterrents] = useState<Array<{ id: string; name: string; weight: number; order?: number }>>([
     { id: '1', name: 'Ate Fast Food', weight: 50 },
     { id: '2', name: 'Skipped Workout', weight: 50 }
   ]);
@@ -66,14 +66,16 @@ export default function SetupPage() {
 
     // Normalize weights
     const totalGoalWeight = goals.reduce((sum, g) => sum + g.weight, 0);
-    const normalizedGoals = goals.map(g => ({
+    const normalizedGoals = goals.map((g, index) => ({
       ...g,
+      order: index,
       weight: Math.round((g.weight / totalGoalWeight) * 100)
     }));
 
     const totalDeterrentWeight = deterrents.reduce((sum, d) => sum + d.weight, 0);
-    const normalizedDeterrents = deterrents.map(d => ({
+    const normalizedDeterrents = deterrents.map((d, index) => ({
       ...d,
+      order: index,
       weight: Math.round((d.weight / totalDeterrentWeight) * 100)
     }));
 

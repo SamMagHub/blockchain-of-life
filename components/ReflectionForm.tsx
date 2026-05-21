@@ -7,7 +7,7 @@ interface ReflectionFormProps {
   template: BlockTemplate;
   user_id: string;
   date: string;
-  existing_block?: Block;
+  existing_block?: Block | null;
   onSubmit: (block: Block) => void;
   onCancel: () => void;
 }
