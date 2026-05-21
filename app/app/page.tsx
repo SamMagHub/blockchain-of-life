@@ -57,38 +57,37 @@ export default function AppPage() {
 
   return (
     <main className="min-h-screen bg-black text-white">
-      {/* Header */}
-      <header className="border-b border-orange-600/20 sticky top-0 z-50 backdrop-blur bg-black/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex justify-between items-center mb-4">
-            <div>
-              <h1 className="text-3xl font-black tracking-tighter">
-                <span className="text-orange-500">⛓</span> {user.username}
+      {/* Header - mempool.space style */}
+      <header className="border-b border-orange-600/20 sticky top-0 z-50 backdrop-blur bg-black/80">
+        <div className="max-w-full px-4 sm:px-6 lg:px-8 py-3">
+          <div className="flex justify-between items-center">
+            <div className="flex items-center gap-4">
+              <h1 className="text-2xl font-black tracking-tighter">
+                <span className="text-orange-500">⛓</span>
+                <span className="text-slate-400">/</span>
+                <span className="text-white ml-1">{user.username}</span>
               </h1>
-              <p className="text-xs text-slate-400 mt-1">
-                {templates.length} template • {blocks.length} blocks
-              </p>
             </div>
-            <div className="flex gap-3">
+            <div className="flex gap-2 items-center">
               {selectedTemplate && (
                 <button
                   onClick={() => setShowReflectionForm(true)}
-                  className="btn-orange px-4 py-2 rounded-lg transition text-sm font-bold"
+                  className="btn-orange px-4 py-2 rounded transition text-sm font-bold hidden sm:inline-block"
                 >
                   Reflect
                 </button>
               )}
-              <Link href="/setup" className="btn-ghost px-4 py-2 rounded-lg transition text-sm font-bold">
-                Templates
+              <Link href="/setup" className="btn-ghost px-3 py-2 rounded transition text-sm font-bold">
+                Setup
               </Link>
               <button
                 onClick={() => {
                   localStorage.clear();
                   router.push('/');
                 }}
-                className="btn-ghost px-4 py-2 rounded-lg transition text-sm font-bold"
+                className="btn-ghost px-3 py-2 rounded transition text-sm font-bold"
               >
-                Logout
+                Exit
               </button>
             </div>
           </div>
@@ -96,7 +95,7 @@ export default function AppPage() {
       </header>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-full px-4 sm:px-6 lg:px-8 py-8">
         {/* Reflection Prompt */}
         {shouldShowReflectionPrompt && selectedTemplate && !showReflectionForm && (
           <div className="card border-orange-600/50 bg-orange-600/10 p-6 mb-8 flex justify-between items-center rounded-lg">
@@ -135,26 +134,28 @@ export default function AppPage() {
         )}
 
         {/* Stats Dashboard */}
-        <Dashboard user_id={user.id} />
+        <div className="mb-8">
+          <Dashboard user_id={user.id} />
+        </div>
 
         {/* View Toggle */}
-        <div className="flex gap-3 mb-8">
+        <div className="flex gap-2 mb-6 border-b border-orange-600/20 pb-4">
           <button
             onClick={() => setView('timeline')}
-            className={`px-6 py-2 rounded-lg transition font-bold text-sm ${
+            className={`px-4 py-2 font-bold text-sm uppercase tracking-wider transition ${
               view === 'timeline'
-                ? 'btn-orange'
-                : 'btn-ghost'
+                ? 'text-orange-500 border-b-2 border-orange-500 pb-2'
+                : 'text-slate-400 hover:text-white'
             }`}
           >
-            Timeline
+            Blockchain
           </button>
           <button
             onClick={() => setView('calendar')}
-            className={`px-6 py-2 rounded-lg transition font-bold text-sm ${
+            className={`px-4 py-2 font-bold text-sm uppercase tracking-wider transition ${
               view === 'calendar'
-                ? 'btn-orange'
-                : 'btn-ghost'
+                ? 'text-orange-500 border-b-2 border-orange-500 pb-2'
+                : 'text-slate-400 hover:text-white'
             }`}
           >
             Calendar
@@ -183,10 +184,12 @@ export default function AppPage() {
             )}
             
             {view === 'timeline' && (
-              <BlockTimeline
-                blocks={blocks}
-                template={selectedTemplate || undefined}
-              />
+              <div className="space-y-4">
+                <BlockTimeline
+                  blocks={blocks}
+                  template={selectedTemplate || undefined}
+                />
+              </div>
             )}
 
             {view === 'calendar' && (
