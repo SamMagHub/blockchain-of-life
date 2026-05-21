@@ -48,19 +48,28 @@ export default function BlockCalendar({
     year: 'numeric'
   });
 
+  // Count blocks in month
+  const monthBlocks = days.filter(d => d !== null);
+  const fullBlocks = monthBlocks.filter(b => b?.is_full).length;
+
   return (
-    <div className="bg-gray-800 rounded-lg p-6">
-      <div className="flex items-center justify-between mb-6">
+    <div className="card p-6">
+      <div className="flex items-center justify-between mb-8">
         <button
           onClick={prevMonth}
-          className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded text-white transition"
+          className="btn-ghost px-4 py-2 rounded transition text-sm"
         >
           ← Previous
         </button>
-        <h2 className="text-2xl font-bold text-white">{monthName}</h2>
+        <div className="text-center">
+          <h2 className="text-3xl font-bold text-orange-500">{monthName}</h2>
+          <p className="text-xs text-slate-400 mt-1">
+            {fullBlocks} / {monthBlocks.length} blocks full
+          </p>
+        </div>
         <button
           onClick={nextMonth}
-          className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded text-white transition"
+          className="btn-ghost px-4 py-2 rounded transition text-sm"
         >
           Next →
         </button>
@@ -68,15 +77,15 @@ export default function BlockCalendar({
 
       {/* Weekday headers */}
       <div className="grid grid-cols-7 gap-2 mb-4">
-        {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
-          <div key={day} className="text-center text-gray-400 font-bold text-sm">
+        {['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map(day => (
+          <div key={day} className="text-center text-slate-400 font-bold text-xs">
             {day}
           </div>
         ))}
       </div>
 
       {/* Calendar grid */}
-      <div className="grid grid-cols-7 gap-2">
+      <div className="grid grid-cols-7 gap-2 mb-8">
         {days.map((block, index) => (
           <div key={index} className="aspect-square">
             {block ? (
@@ -86,25 +95,25 @@ export default function BlockCalendar({
                 size="small"
               />
             ) : (
-              <div className="w-full h-full bg-gray-700 rounded-lg opacity-30" />
+              <div className="w-full h-full bg-slate-900/30 rounded-lg border border-slate-800 opacity-20" />
             )}
           </div>
         ))}
       </div>
 
       {/* Legend */}
-      <div className="mt-6 grid grid-cols-3 gap-4 text-sm">
+      <div className="grid grid-cols-3 gap-4 text-xs border-t border-slate-700 pt-4">
         <div className="flex items-center gap-2">
-          <div className="w-4 h-4 bg-green-600 rounded" />
-          <span className="text-gray-300">Full Block</span>
+          <div className="w-3 h-3 bg-gradient-to-br from-orange-600 to-orange-500 rounded" />
+          <span className="text-slate-300">Full Block</span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-4 h-4 bg-yellow-500 rounded" />
-          <span className="text-gray-300">Partial Block</span>
+          <div className="w-3 h-3 bg-gradient-to-br from-amber-700 to-amber-600 rounded" />
+          <span className="text-slate-300">Partial Block</span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-4 h-4 bg-red-600 rounded" />
-          <span className="text-gray-300">Empty Block</span>
+          <div className="w-3 h-3 bg-gradient-to-br from-slate-700 to-slate-600 rounded" />
+          <span className="text-slate-300">Empty Block</span>
         </div>
       </div>
     </div>

@@ -130,11 +130,13 @@ export default function SetupPage() {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
-      <header className="bg-gray-900 border-b border-gray-700 sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-          <Link href="/" className="text-2xl font-bold">
-            ⛓️ Blockchain of Life
+    <main className="min-h-screen bg-black text-white">
+      <header className="border-b border-orange-600/20 sticky top-0 z-50 backdrop-blur bg-black/40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+          <Link href="/" className="text-2xl font-black tracking-tighter">
+            <span className="text-orange-500">⛓</span>
+            <span className="text-slate-400">/</span>
+            <span className="text-white">BLOCKCHAIN</span>
           </Link>
           {user && (
             <button
@@ -143,7 +145,7 @@ export default function SetupPage() {
                 setUser(null);
                 setStep('auth');
               }}
-              className="bg-red-600 hover:bg-red-700 px-4 py-2 rounded transition"
+              className="btn-ghost px-4 py-2 rounded-lg transition text-sm font-bold"
             >
               Logout
             </button>
@@ -151,29 +153,29 @@ export default function SetupPage() {
         </div>
       </header>
 
-      <div className="max-w-4xl mx-auto px-4 py-12">
+      <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Auth Step */}
         {step === 'auth' && (
-          <div className="bg-gray-800 rounded-lg p-8 border border-gray-700 max-w-md mx-auto">
-            <h2 className="text-3xl font-bold mb-6">Get Started</h2>
+          <div className="card p-8 rounded-lg max-w-md mx-auto border-orange-600/20">
+            <h2 className="text-3xl font-black mb-6 text-orange-500">Get Started</h2>
             
             {nostrAvailable ? (
               <button
                 onClick={handleNostrLogin}
-                className="w-full bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded font-bold text-lg transition mb-4"
+                className="w-full btn-orange px-6 py-3 rounded-lg font-bold text-lg transition"
               >
                 Connect with Nostr 🔑
               </button>
             ) : (
-              <div className="bg-yellow-900 border border-yellow-600 rounded p-4 mb-4 text-center">
-                <p className="text-yellow-200 mb-3">
+              <div className="bg-orange-600/10 border border-orange-600/30 rounded-lg p-4 mb-4">
+                <p className="text-orange-400 text-sm mb-3">
                   Nostr extension not found. Install one:
                 </p>
-                <div className="flex gap-4 justify-center">
-                  <a href="https://getalby.com" target="_blank" rel="noopener noreferrer" className="bg-yellow-700 hover:bg-yellow-600 px-4 py-2 rounded transition">
+                <div className="flex gap-3">
+                  <a href="https://getalby.com" target="_blank" rel="noopener noreferrer" className="flex-1 bg-orange-600/20 hover:bg-orange-600/30 px-3 py-2 rounded transition text-center text-sm font-bold text-orange-400">
                     Alby
                   </a>
-                  <a href="https://nos2x.com" target="_blank" rel="noopener noreferrer" className="bg-yellow-700 hover:bg-yellow-600 px-4 py-2 rounded transition">
+                  <a href="https://nos2x.com" target="_blank" rel="noopener noreferrer" className="flex-1 bg-orange-600/20 hover:bg-orange-600/30 px-3 py-2 rounded transition text-center text-sm font-bold text-orange-400">
                     nos2x
                   </a>
                 </div>
@@ -184,34 +186,34 @@ export default function SetupPage() {
 
         {/* Template Creation Step */}
         {step === 'template' && user && (
-          <form onSubmit={handleCreateTemplate} className="bg-gray-800 rounded-lg p-8 border border-gray-700">
-            <h2 className="text-3xl font-bold mb-6">Create Your First Template</h2>
+          <form onSubmit={handleCreateTemplate} className="card p-8 rounded-lg border-orange-600/20">
+            <h2 className="text-3xl font-black mb-6 text-orange-500">Create Template</h2>
 
             <div className="mb-6">
-              <label className="block text-white font-bold mb-2">Template Name</label>
+              <label className="block text-white font-bold mb-2 text-sm uppercase tracking-wider">Name</label>
               <input
                 type="text"
                 value={templateName}
                 onChange={(e) => setTemplateName(e.target.value)}
                 placeholder="e.g., Daily Excellence"
                 required
-                className="w-full bg-gray-700 border border-gray-600 rounded px-4 py-2 text-white placeholder-gray-500"
+                className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-white placeholder-slate-500 focus:border-orange-600 focus:outline-none focus:ring-1 focus:ring-orange-600"
               />
             </div>
 
-            <div className="mb-6">
-              <label className="block text-white font-bold mb-2">Description</label>
+            <div className="mb-8">
+              <label className="block text-white font-bold mb-2 text-sm uppercase tracking-wider">Description</label>
               <textarea
                 value={templateDesc}
                 onChange={(e) => setTemplateDesc(e.target.value)}
                 placeholder="What's this template about?"
-                className="w-full bg-gray-700 border border-gray-600 rounded px-4 py-2 text-white placeholder-gray-500 h-20"
+                className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-white placeholder-slate-500 h-20 focus:border-orange-600 focus:outline-none focus:ring-1 focus:ring-orange-600"
               />
             </div>
 
             {/* Goals */}
             <div className="mb-8">
-              <h3 className="text-xl font-bold text-green-400 mb-4">Goals ✓</h3>
+              <h3 className="text-lg font-bold text-orange-500 mb-4 uppercase tracking-wider">✓ Goals</h3>
               <div className="space-y-3 mb-4">
                 {goals.map((goal) => (
                   <div key={goal.id} className="flex gap-3">
@@ -221,23 +223,23 @@ export default function SetupPage() {
                       onChange={(e) => handleGoalChange(goal.id, 'name', e.target.value)}
                       placeholder="Goal name"
                       required
-                      className="flex-1 bg-gray-700 border border-gray-600 rounded px-4 py-2 text-white placeholder-gray-500"
+                      className="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-white placeholder-slate-500 focus:border-orange-600 focus:outline-none"
                     />
                     <input
                       type="number"
                       value={goal.weight}
                       onChange={(e) => handleGoalChange(goal.id, 'weight', parseInt(e.target.value))}
-                      placeholder="Weight %"
+                      placeholder="%"
                       min="1"
                       max="100"
-                      className="w-20 bg-gray-700 border border-gray-600 rounded px-2 py-2 text-white"
+                      className="w-20 bg-slate-900 border border-slate-700 rounded-lg px-2 py-2 text-white focus:border-orange-600 focus:outline-none"
                     />
                     <button
                       type="button"
                       onClick={() => removeGoal(goal.id)}
-                      className="bg-red-600 hover:bg-red-700 px-3 py-2 rounded"
+                      className="btn-ghost px-3 py-2 rounded-lg transition text-sm"
                     >
-                      Remove
+                      ✕
                     </button>
                   </div>
                 ))}
@@ -245,7 +247,7 @@ export default function SetupPage() {
               <button
                 type="button"
                 onClick={addGoal}
-                className="bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded transition"
+                className="btn-ghost px-4 py-2 rounded-lg transition text-sm font-bold"
               >
                 + Add Goal
               </button>
@@ -253,7 +255,7 @@ export default function SetupPage() {
 
             {/* Deterrents */}
             <div className="mb-8">
-              <h3 className="text-xl font-bold text-red-400 mb-4">Deterrents ✗</h3>
+              <h3 className="text-lg font-bold text-red-500 mb-4 uppercase tracking-wider">✗ Deterrents</h3>
               <div className="space-y-3 mb-4">
                 {deterrents.map((deterrent) => (
                   <div key={deterrent.id} className="flex gap-3">
@@ -263,23 +265,23 @@ export default function SetupPage() {
                       onChange={(e) => handleDeterrentChange(deterrent.id, 'name', e.target.value)}
                       placeholder="Deterrent name"
                       required
-                      className="flex-1 bg-gray-700 border border-gray-600 rounded px-4 py-2 text-white placeholder-gray-500"
+                      className="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-white placeholder-slate-500 focus:border-orange-600 focus:outline-none"
                     />
                     <input
                       type="number"
                       value={deterrent.weight}
                       onChange={(e) => handleDeterrentChange(deterrent.id, 'weight', parseInt(e.target.value))}
-                      placeholder="Weight %"
+                      placeholder="%"
                       min="1"
                       max="100"
-                      className="w-20 bg-gray-700 border border-gray-600 rounded px-2 py-2 text-white"
+                      className="w-20 bg-slate-900 border border-slate-700 rounded-lg px-2 py-2 text-white focus:border-orange-600 focus:outline-none"
                     />
                     <button
                       type="button"
                       onClick={() => removeDeterrent(deterrent.id)}
-                      className="bg-red-600 hover:bg-red-700 px-3 py-2 rounded"
+                      className="btn-ghost px-3 py-2 rounded-lg transition text-sm"
                     >
-                      Remove
+                      ✕
                     </button>
                   </div>
                 ))}
@@ -287,7 +289,7 @@ export default function SetupPage() {
               <button
                 type="button"
                 onClick={addDeterrent}
-                className="bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded transition"
+                className="btn-ghost px-4 py-2 rounded-lg transition text-sm font-bold"
               >
                 + Add Deterrent
               </button>
@@ -295,7 +297,7 @@ export default function SetupPage() {
 
             <button
               type="submit"
-              className="w-full bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded font-bold text-lg transition"
+              className="w-full btn-orange py-3 rounded-lg font-bold text-lg transition"
             >
               Create Template
             </button>
@@ -305,14 +307,14 @@ export default function SetupPage() {
         {/* Templates List Step */}
         {step === 'templates' && user && (
           <div>
-            <h2 className="text-3xl font-bold mb-8">Your Templates</h2>
+            <h2 className="text-3xl font-black mb-8 text-orange-500">Your Templates</h2>
             
             {templates.length === 0 ? (
-              <div className="bg-gray-800 rounded-lg p-8 border border-gray-700 text-center">
-                <p className="text-gray-300 mb-4">No templates yet. Create one!</p>
+              <div className="card p-8 rounded-lg text-center border-orange-600/20">
+                <p className="text-slate-400 mb-4">No templates yet. Create one!</p>
                 <button
                   onClick={() => setStep('template')}
-                  className="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded transition"
+                  className="btn-orange px-6 py-2 rounded-lg transition font-bold"
                 >
                   Create Template
                 </button>
@@ -320,21 +322,21 @@ export default function SetupPage() {
             ) : (
               <div className="space-y-4 mb-8">
                 {templates.map((template) => (
-                  <div key={template.id} className="bg-gray-800 rounded-lg p-6 border border-gray-700">
-                    <h3 className="text-xl font-bold mb-2">{template.name}</h3>
-                    <p className="text-gray-400 mb-4">{template.description}</p>
-                    <div className="grid grid-cols-2 gap-4 text-sm mb-4">
+                  <div key={template.id} className="card p-6 rounded-lg border-orange-600/20">
+                    <h3 className="text-lg font-bold text-orange-500 mb-2">{template.name}</h3>
+                    <p className="text-slate-400 text-sm mb-4">{template.description}</p>
+                    <div className="grid grid-cols-2 gap-4 text-xs">
                       <div>
-                        <p className="text-gray-400">Goals: {template.goals.length}</p>
-                        <ul className="text-gray-300">
+                        <p className="text-slate-400 uppercase tracking-wider mb-2">Goals</p>
+                        <ul className="text-slate-300 space-y-1">
                           {template.goals.map((g) => (
                             <li key={g.id}>• {g.name} ({g.weight}%)</li>
                           ))}
                         </ul>
                       </div>
                       <div>
-                        <p className="text-gray-400">Deterrents: {template.deterrents.length}</p>
-                        <ul className="text-gray-300">
+                        <p className="text-slate-400 uppercase tracking-wider mb-2">Deterrents</p>
+                        <ul className="text-slate-300 space-y-1">
                           {template.deterrents.map((d) => (
                             <li key={d.id}>• {d.name} ({d.weight}%)</li>
                           ))}
@@ -349,13 +351,13 @@ export default function SetupPage() {
             <div className="flex gap-4">
               <button
                 onClick={() => setStep('template')}
-                className="flex-1 bg-green-600 hover:bg-green-700 px-6 py-3 rounded font-bold transition"
+                className="flex-1 btn-orange px-6 py-3 rounded-lg font-bold transition"
               >
-                Create Another Template
+                + Create
               </button>
               <Link
                 href="/app"
-                className="flex-1 bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded font-bold transition text-center"
+                className="flex-1 btn-ghost px-6 py-3 rounded-lg font-bold transition text-center"
               >
                 Go to Dashboard
               </Link>

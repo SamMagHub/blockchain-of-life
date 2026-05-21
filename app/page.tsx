@@ -2,144 +2,187 @@ import Link from 'next/link';
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
+    <main className="min-h-screen bg-black text-white">
       {/* Navigation */}
-      <nav className="bg-gray-900 border-b border-gray-700 sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-          <div className="text-2xl font-bold">⛓️ Blockchain of Life</div>
+      <nav className="border-b border-orange-600/20 sticky top-0 z-50 backdrop-blur">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+          <div className="text-2xl sm:text-3xl font-black tracking-tighter">
+            <span className="text-orange-500">⛓</span>
+            <span className="text-slate-400">/</span>
+            <span className="text-white">BLOCKCHAIN</span>
+          </div>
           <Link
             href="/app"
-            className="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded transition"
+            className="btn-orange px-6 py-2 rounded-lg text-sm font-bold transition"
           >
-            Enter App
+            ENTER
           </Link>
         </div>
       </nav>
 
       {/* Hero */}
-      <section className="max-w-6xl mx-auto px-4 py-20">
-        <div className="text-center mb-16">
-          <h1 className="text-5xl md:text-7xl font-bold mb-6">
-            Your Life is a Blockchain
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+        <div className="mb-12">
+          <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter mb-6 leading-tight">
+            Your Life is a
+            <span className="block text-orange-500">Blockchain</span>
           </h1>
-          <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
-            A personal ledger of daily commitment. Every day is a block. 
-            Build your chain with intention, accountability, and Bitcoin principles.
+          <p className="text-lg sm:text-xl text-slate-400 mb-8 max-w-2xl mx-auto leading-relaxed">
+            Define your goals. Reflect daily. Build your chain. <br />
+            <span className="text-slate-500">Immutable. Decentralized. Yours.</span>
           </p>
-        </div>
-
-        {/* Features */}
-        <div className="grid md:grid-cols-3 gap-8 mb-16">
-          <div className="bg-gray-800 rounded-lg p-8 border border-gray-700">
-            <div className="text-4xl mb-4">🎯</div>
-            <h3 className="text-xl font-bold mb-3">Define Your Goals</h3>
-            <p className="text-gray-300">
-              Create a template with the goals and deterrents that matter to you. 
-              Assign weights to reflect importance.
-            </p>
-          </div>
-
-          <div className="bg-gray-800 rounded-lg p-8 border border-gray-700">
-            <div className="text-4xl mb-4">📝</div>
-            <h3 className="text-xl font-bold mb-3">Daily Reflection</h3>
-            <p className="text-gray-300">
-              Each morning, reflect on yesterday. Did you complete your goals? 
-              Did any deterrents occur? Create your block.
-            </p>
-          </div>
-
-          <div className="bg-gray-800 rounded-lg p-8 border border-gray-700">
-            <div className="text-4xl mb-4">⛓️</div>
-            <h3 className="text-xl font-bold mb-3">Build Your Chain</h3>
-            <p className="text-gray-300">
-              Blocks are immutable. See your chain grow. Track streaks, 
-              consistency, and commitment over time.
-            </p>
-          </div>
-        </div>
-
-        {/* Block States */}
-        <div className="mb-16">
-          <h2 className="text-3xl font-bold text-center mb-8">How Blocks Work</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-gray-800 rounded-lg p-8 border border-gray-700">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-bold">Full Block ✅</h3>
-                <div className="w-12 h-12 bg-green-600 rounded-lg"></div>
-              </div>
-              <p className="text-gray-300">
-                All goals completed AND zero deterrents. 
-                Your commitment was unwavering.
-              </p>
-            </div>
-
-            <div className="bg-gray-800 rounded-lg p-8 border border-gray-700">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-bold">Partial Block ⚠️</h3>
-                <div className="w-12 h-12 bg-yellow-500 rounded-lg"></div>
-              </div>
-              <p className="text-gray-300">
-                Some progress, but not perfect. 
-                Life happens. Keep going.
-              </p>
-            </div>
-
-            <div className="bg-gray-800 rounded-lg p-8 border border-gray-700">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-bold">Empty Block ❌</h3>
-                <div className="w-12 h-12 bg-red-600 rounded-lg"></div>
-              </div>
-              <p className="text-gray-300">
-                No progress or all deterrents occurred. 
-                Tomorrow is a fresh block.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Key Rules */}
-        <div className="bg-gray-800 rounded-lg p-8 border border-gray-700 mb-16">
-          <h2 className="text-2xl font-bold mb-6">Key Rules</h2>
-          <ul className="space-y-3 text-gray-300">
-            <li className="flex items-start gap-3">
-              <span className="text-green-400 font-bold">→</span>
-              <span>A block can only be FULL if ALL goals are completed AND NO deterrents occur</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="text-green-400 font-bold">→</span>
-              <span>Each goal and deterrent has a weight—your commitment level</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="text-green-400 font-bold">→</span>
-              <span>Blocks are immutable once created—this is your real record</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="text-green-400 font-bold">→</span>
-              <span>See your chain grow. Track streaks. Measure commitment over time</span>
-            </li>
-          </ul>
-        </div>
-
-        {/* CTA */}
-        <div className="text-center">
           <Link
             href="/app"
-            className="inline-block bg-blue-600 hover:bg-blue-700 px-8 py-4 rounded-lg font-bold text-lg transition"
+            className="inline-block btn-orange px-8 py-4 rounded-lg font-bold text-lg transition"
           >
-            Start Building Your Blockchain
+            Start Building ⛓️
           </Link>
-          <p className="text-gray-400 text-sm mt-4">
-            No sign-up required. Uses Nostr for authentication. Your data stays on your device.
-          </p>
+        </div>
+
+        {/* Block Preview */}
+        <div className="grid grid-cols-3 gap-4 max-w-md mx-auto mt-16">
+          <div className="block-full w-20 h-20 rounded-lg flex items-center justify-center font-bold text-xl border border-white/10">
+            100%
+          </div>
+          <div className="block-partial w-20 h-20 rounded-lg flex items-center justify-center font-bold text-xl border border-white/10">
+            65%
+          </div>
+          <div className="block-empty w-20 h-20 rounded-lg flex items-center justify-center font-bold text-xl border border-white/10">
+            0%
+          </div>
         </div>
       </section>
 
+      {/* Features */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-orange-600/10">
+        <h2 className="text-4xl font-black mb-12 text-center">How It Works</h2>
+        
+        <div className="grid md:grid-cols-3 gap-8">
+          <div className="card p-8">
+            <div className="text-4xl mb-4">01</div>
+            <h3 className="text-xl font-bold mb-3 text-orange-500">Define</h3>
+            <p className="text-slate-400 text-sm leading-relaxed">
+              Create a template with your goals and deterrents. Assign weights based on importance.
+            </p>
+          </div>
+
+          <div className="card p-8">
+            <div className="text-4xl mb-4">02</div>
+            <h3 className="text-xl font-bold mb-3 text-orange-500">Reflect</h3>
+            <p className="text-slate-400 text-sm leading-relaxed">
+              Each morning, reflect on yesterday. Mark goals completed and deterrents that occurred.
+            </p>
+          </div>
+
+          <div className="card p-8">
+            <div className="text-4xl mb-4">03</div>
+            <h3 className="text-xl font-bold mb-3 text-orange-500">Build</h3>
+            <p className="text-slate-400 text-sm leading-relaxed">
+              Your reflection becomes an immutable block. Watch your chain grow over time.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Block States */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-orange-600/10">
+        <h2 className="text-4xl font-black mb-12 text-center">Block States</h2>
+        
+        <div className="grid md:grid-cols-3 gap-8">
+          <div className="card p-8">
+            <div className="block-full w-24 h-24 rounded-lg mx-auto mb-6 flex items-center justify-center border border-white/10">
+              <span className="text-white font-bold text-2xl">✓</span>
+            </div>
+            <h3 className="text-lg font-bold text-orange-500 mb-2 text-center">FULL</h3>
+            <p className="text-slate-400 text-sm text-center">
+              All goals completed + zero deterrents. Perfect commitment.
+            </p>
+          </div>
+
+          <div className="card p-8">
+            <div className="block-partial w-24 h-24 rounded-lg mx-auto mb-6 flex items-center justify-center border border-white/10">
+              <span className="text-white font-bold text-2xl">◐</span>
+            </div>
+            <h3 className="text-lg font-bold text-amber-600 mb-2 text-center">PARTIAL</h3>
+            <p className="text-slate-400 text-sm text-center">
+              Some progress. Life happens. Keep going.
+            </p>
+          </div>
+
+          <div className="card p-8">
+            <div className="block-empty w-24 h-24 rounded-lg mx-auto mb-6 flex items-center justify-center border border-white/10">
+              <span className="text-white font-bold text-2xl">✗</span>
+            </div>
+            <h3 className="text-lg font-bold text-slate-500 mb-2 text-center">EMPTY</h3>
+            <p className="text-slate-400 text-sm text-center">
+              No progress today. Tomorrow is a fresh block.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Bitcoin */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-orange-600/10">
+        <h2 className="text-4xl font-black mb-12">Bitcoin Principles</h2>
+        
+        <div className="grid md:grid-cols-2 gap-8">
+          <div className="flex gap-4">
+            <div className="text-3xl">🔗</div>
+            <div>
+              <h4 className="font-bold text-orange-500 mb-2">Immutable</h4>
+              <p className="text-slate-400 text-sm">Blocks cannot be changed once created. Your record is permanent.</p>
+            </div>
+          </div>
+
+          <div className="flex gap-4">
+            <div className="text-3xl">🌐</div>
+            <div>
+              <h4 className="font-bold text-orange-500 mb-2">Decentralized</h4>
+              <p className="text-slate-400 text-sm">No central authority. Your data stays on your device.</p>
+            </div>
+          </div>
+
+          <div className="flex gap-4">
+            <div className="text-3xl">🔑</div>
+            <div>
+              <h4 className="font-bold text-orange-500 mb-2">Your Keys</h4>
+              <p className="text-slate-400 text-sm">Nostr authentication. No passwords. No sign-up. Just you.</p>
+            </div>
+          </div>
+
+          <div className="flex gap-4">
+            <div className="text-3xl">⚡</div>
+            <div>
+              <h4 className="font-bold text-orange-500 mb-2">Proof of Work</h4>
+              <p className="text-slate-400 text-sm">Daily reflection is the work. Blocks are the proof.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-orange-600/10 text-center">
+        <h2 className="text-4xl font-black mb-6">You work 100,000+ hours.</h2>
+        <p className="text-xl text-slate-400 mb-12 max-w-2xl mx-auto">
+          How many will you spend building commitment to what matters?
+        </p>
+        <Link
+          href="/app"
+          className="inline-block btn-orange px-8 py-4 rounded-lg font-bold text-lg transition"
+        >
+          Start Your Blockchain
+        </Link>
+        <p className="text-slate-500 text-sm mt-8">
+          Uses Nostr • Open Source • No Passwords • Your Data
+        </p>
+      </section>
+
       {/* Footer */}
-      <footer className="bg-gray-900 border-t border-gray-700 mt-20 py-8">
-        <div className="max-w-6xl mx-auto px-4 text-center text-gray-400 text-sm">
-          <p>🧱 Blockchain of Life • Built with Bitcoin principles</p>
-          <p className="mt-2">
-            <a href="https://github.com/sammagner/blockchain-of-life" className="text-blue-400 hover:text-blue-300">
+      <footer className="border-t border-orange-600/10 mt-20 py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-slate-500 text-sm">
+          <p className="mb-4">⛓️ Blockchain of Life • Built with Bitcoin principles</p>
+          <p>
+            <a href="https://github.com/SamMagHub/blockchain-of-life" className="text-orange-500 hover:text-orange-400 transition">
               Open Source on GitHub
             </a>
           </p>

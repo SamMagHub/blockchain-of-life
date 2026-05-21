@@ -70,33 +70,33 @@ export default function ReflectionForm({
   });
 
   return (
-    <form onSubmit={handleSubmit} className="bg-gray-800 rounded-lg p-6 max-w-2xl">
-      <h2 className="text-2xl font-bold text-white mb-2">Daily Reflection</h2>
-      <p className="text-gray-400 mb-6">Template: {template.name}</p>
+    <form onSubmit={handleSubmit} className="card p-8 rounded-lg border-orange-600/20">
+      <h2 className="text-3xl font-black text-orange-500 mb-2">Reflect</h2>
+      <p className="text-slate-400 mb-6 text-sm">{template.name}</p>
       
-      <div className="mb-4 pb-4 border-b border-gray-700">
-        <p className="text-lg text-gray-300">
-          Reflecting on: <span className="font-bold text-white">{dateLabel}</span>
+      <div className="mb-6 pb-6 border-b border-slate-700">
+        <p className="text-slate-300 text-sm">
+          Reflecting on <span className="font-bold text-white">{dateLabel}</span>
         </p>
       </div>
 
       {/* Goals Section */}
       <div className="mb-8">
-        <h3 className="text-xl font-bold text-green-400 mb-4">
-          ✓ Did you complete these goals?
+        <h3 className="text-lg font-bold text-orange-500 mb-4 uppercase tracking-wider">
+          ✓ Goals
         </h3>
         <div className="space-y-3">
           {template.goals.map((goal) => (
-            <label key={goal.id} className="flex items-center gap-3 cursor-pointer">
+            <label key={goal.id} className="flex items-start gap-3 cursor-pointer group p-3 rounded hover:bg-slate-900/50 transition">
               <input
                 type="checkbox"
                 checked={completedGoals.has(goal.id)}
                 onChange={() => handleGoalToggle(goal.id)}
-                className="w-5 h-5 rounded bg-gray-700 border border-gray-600 cursor-pointer"
+                className="w-5 h-5 mt-0.5 rounded accent-orange-500 cursor-pointer"
               />
               <div className="flex-1">
-                <p className="text-white">{goal.name}</p>
-                <p className="text-sm text-gray-400">Weight: {goal.weight}%</p>
+                <p className="text-white font-bold text-sm">{goal.name}</p>
+                <p className="text-slate-400 text-xs">Weight: {goal.weight}%</p>
               </div>
             </label>
           ))}
@@ -105,21 +105,21 @@ export default function ReflectionForm({
 
       {/* Deterrents Section */}
       <div className="mb-8">
-        <h3 className="text-xl font-bold text-red-400 mb-4">
-          ✗ Did any of these happen?
+        <h3 className="text-lg font-bold text-red-500 mb-4 uppercase tracking-wider">
+          ✗ Deterrents
         </h3>
         <div className="space-y-3">
           {template.deterrents.map((deterrent) => (
-            <label key={deterrent.id} className="flex items-center gap-3 cursor-pointer">
+            <label key={deterrent.id} className="flex items-start gap-3 cursor-pointer group p-3 rounded hover:bg-slate-900/50 transition">
               <input
                 type="checkbox"
                 checked={occurredDeterrents.has(deterrent.id)}
                 onChange={() => handleDeterrentToggle(deterrent.id)}
-                className="w-5 h-5 rounded bg-gray-700 border border-gray-600 cursor-pointer"
+                className="w-5 h-5 mt-0.5 rounded accent-red-500 cursor-pointer"
               />
               <div className="flex-1">
-                <p className="text-white">{deterrent.name}</p>
-                <p className="text-sm text-gray-400">Weight: {deterrent.weight}%</p>
+                <p className="text-white font-bold text-sm">{deterrent.name}</p>
+                <p className="text-slate-400 text-xs">Weight: {deterrent.weight}%</p>
               </div>
             </label>
           ))}
@@ -127,17 +127,17 @@ export default function ReflectionForm({
       </div>
 
       {/* Form Actions */}
-      <div className="flex gap-3 pt-6 border-t border-gray-700">
+      <div className="flex gap-3 pt-6 border-t border-slate-700">
         <button
           type="submit"
-          className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded transition"
+          className="flex-1 btn-orange py-3 rounded-lg transition font-bold"
         >
           Create Block
         </button>
         <button
           type="button"
           onClick={onCancel}
-          className="flex-1 bg-gray-700 hover:bg-gray-600 text-white font-bold py-3 rounded transition"
+          className="flex-1 btn-ghost py-3 rounded-lg transition font-bold"
         >
           Cancel
         </button>
